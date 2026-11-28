@@ -351,6 +351,7 @@ footer p{margin:0}
     <symbol id="i-instmic" viewBox="0 0 24 24"><g transform="rotate(-35 12 12)"><rect x="9.5" y="2" width="5" height="9" rx="2.5"/><path d="M10.5 11h3l-.5 7h-2zM12 18v4"/></g></symbol>
     <symbol id="i-di" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="10" rx="2"/><circle cx="8" cy="12" r="1.8"/><path d="M12.5 12H17M6 20h3M15 20h3"/></symbol>
     <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M2.5 19.5h19V12.5L7.5 5z"/><circle cx="14.5" cy="14.8" r="2.3"/></symbol>
+    <symbol id="i-iem" viewBox="0 0 24 24"><circle cx="9" cy="9.5" r="5.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="M13.5 13c3 1 5 3.5 5 6.5V22"/></symbol>
     <symbol id="i-lights" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="5.5" rx="1.5"/><circle cx="7" cy="6.2" r="1.1"/><circle cx="12" cy="6.2" r="1.1"/><circle cx="17" cy="6.2" r="1.1"/><path d="M12 9v11M8 21.5h8M6 11.5l-1.5 2.5M12 11.5V14M18 11.5l1.5 2.5"/></symbol>
     <symbol id="i-cable" viewBox="0 0 24 24"><path d="M3 7h3v4H3zM18 13h3v4h-3zM6 9c6 0 3 6 6 6h6M6 9h0"/></symbol>
     <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6.5h12v10H2zM14 10h4l3.5 3.5v3H14"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
@@ -533,6 +534,25 @@ footer p{margin:0}
           <label class="tog"><span class="q-text"><span class="q-label">Add a subwoofer</span><span class="q-hint">For bass, kick drum, dance music</span></span><input type="checkbox" role="switch" data-key="sub"><span class="track" aria-hidden="true"></span></label>
           <label class="tog"><span class="q-text"><span class="q-label">Add a stage monitor</span><span class="q-hint">So performers can hear themselves</span></span><input type="checkbox" role="switch" data-key="monitor"><span class="track" aria-hidden="true"></span></label>
           <label class="tog"><span class="q-text"><span class="q-label">Add stage lights</span><span class="q-hint">LED Mini Par Bar on a stand</span></span><input type="checkbox" role="switch" data-key="lights"><span class="track" aria-hidden="true"></span></label>
+          <label class="tog"><span class="q-text"><span class="q-label">Add in-ear monitors</span><span class="q-hint" id="iem-hint"></span></span><input type="checkbox" role="switch" data-key="iem"><span class="track" aria-hidden="true"></span></label>
+          <div class="sub-q" id="iem-sub" hidden>
+            <div class="q">
+              <div class="q-text"><span class="q-label" id="l-iemw">How many wired packs?</span><span class="q-hint"></span></div>
+              <div class="stepper" role="group" aria-labelledby="l-iemw" data-key="iemWired">
+                <button type="button" class="step-btn" data-dir="-1" aria-label="Fewer wired packs">&minus;</button>
+                <output class="step-val" aria-live="polite">0</output>
+                <button type="button" class="step-btn" data-dir="1" aria-label="More wired packs">+</button>
+              </div>
+            </div>
+            <div class="q">
+              <div class="q-text"><span class="q-label" id="l-iemwl">How many wireless packs?</span><span class="q-hint"></span></div>
+              <div class="stepper" role="group" aria-labelledby="l-iemwl" data-key="iemWireless">
+                <button type="button" class="step-btn" data-dir="-1" aria-label="Fewer wireless packs">&minus;</button>
+                <output class="step-val" aria-live="polite">0</output>
+                <button type="button" class="step-btn" data-dir="1" aria-label="More wireless packs">+</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="qgroup">
@@ -717,6 +737,24 @@ const CATALOG = {
       short: "LD Systems MON 8 A G3 stage monitor", plural: "LD Systems MON 8 A G3 stage monitors",
       icon: "i-monitor", price: 13, max: 1
     },
+    iem: {
+      name: "In-ear monitor rig",
+      desc: "A complete in-ear rack with its own monitor mixer and all the cabling to tie it into the PA. Everyone gets their own mix. Add a pack for each player.",
+      short: "in-ear monitor rig", plural: "in-ear monitor rigs",
+      icon: "i-iem", price: 150, max: 1
+    },
+    iemWired: {
+      name: "Wired in-ear pack",
+      desc: "Behringer P2 belt pack. Goes with the in-ear rig. For players who stay in one spot.",
+      short: "wired in-ear pack", plural: "wired in-ear packs",
+      icon: "i-iem", price: 5, max: 8
+    },
+    iemWireless: {
+      name: "Wireless in-ear pack",
+      desc: "Wireless belt pack. Goes with the in-ear rig. For singers and players who move around.",
+      short: "wireless in-ear pack", plural: "wireless in-ear packs",
+      icon: "i-iem", price: 20, max: 4
+    },
     vocalMic: {
       name: "Vocal mic",
       desc: "With stand and XLR cable.",
@@ -783,6 +821,9 @@ const CATALOG = {
      instMics: 0-8,         // instruments that need a mic
      speakers: 0 | 1 | 2,
      sub: boolean, monitor: boolean, lights: boolean,
+     iem: boolean,          // in-ear monitor rig
+     iemWired: 0-8,         // wired packs (only counted with the rig)
+     iemWireless: 0-4,      // wireless packs (only counted with the rig)
      mixer: "auto" | "cq12t" | "xr18",   // "auto" picks by channel count
      days: 1-14,
      delivery: boolean,     // false = pickup in Boulder
@@ -795,7 +836,7 @@ const CATALOG = {
   "use strict";
   var G = CATALOG.gear, S = CATALOG.services;
   var MIX = G.mixer.options;
-  var ORDER = ["speaker", "sub", "mixer", "monitor", "vocalMic", "instMic", "di", "lights"];
+  var ORDER = ["speaker", "sub", "mixer", "monitor", "iem", "iemWired", "iemWireless", "vocalMic", "instMic", "di", "lights"];
 
   function clampInt(v, min, max) {
     v = Math.floor(Number(v));
@@ -815,6 +856,9 @@ const CATALOG = {
       instMics: clampInt(s.instMics, 0, G.instMic.max),
       speakers: clampInt(s.speakers, 0, G.speaker.max),
       sub: !!s.sub, monitor: !!s.monitor, lights: !!s.lights,
+      iem: !!s.iem,
+      iemWired: clampInt(s.iemWired, 0, G.iemWired.max),
+      iemWireless: clampInt(s.iemWireless, 0, G.iemWireless.max),
       mixer: (s.mixer === "cq12t" || s.mixer === "xr18") ? s.mixer : "auto",
       days: clampInt(s.days == null ? 1 : s.days, 1, 14),
       delivery: !!s.delivery,
@@ -850,7 +894,9 @@ const CATALOG = {
 
     var needs = {
       speaker: st.speakers, sub: st.sub ? 1 : 0, monitor: st.monitor ? 1 : 0,
-      vocalMic: st.vocalMics, instMic: st.instMics, di: st.dis, lights: st.lights ? 1 : 0
+      vocalMic: st.vocalMics, instMic: st.instMics, di: st.dis, lights: st.lights ? 1 : 0,
+      iem: st.iem ? 1 : 0,
+      iemWired: st.iem ? st.iemWired : 0, iemWireless: st.iem ? st.iemWireless : 0
     };
 
     // a la carte
@@ -1010,12 +1056,16 @@ const CATALOG = {
     '<article><div class="ic">' + icon("i-truck") + "</div><h3>" + esc(S.delivery.name) + '</h3><div class="pr">' + money(S.delivery.price) + '</div><p>' + esc(S.delivery.desc) + "</p></article>" +
     '<article><div class="ic">' + icon("i-engineer") + "</div><h3>" + esc(S.engineer.name) + '</h3><div class="pr">' + money(S.engineer.rate) + '/hr</div><p>' + esc(S.engineer.desc) + "</p></article>";
   $("#extra-days").textContent = "Renting for more than one day? Each additional day is half price (gear only).";
+  $("#iem-hint").textContent = "Personal mixes for the band. " + money(G.iem.price) + " per day";
+  $("#l-iemw").nextElementSibling.textContent = "Behringer P2, " + money(G.iemWired.price) + " each";
+  $("#l-iemwl").nextElementSibling.textContent = money(G.iemWireless.price) + " each";
   $("#eng-hint").textContent = money(S.engineer.rate) + " per hour, " + S.engineer.minHours + " hour minimum";
 
   /* ---- calculator ---- */
   var state = normalize({});
   var LIMITS = {
     vocalMics: [0, G.vocalMic.max], dis: [0, G.di.max], instMics: [0, G.instMic.max],
+    iemWired: [0, G.iemWired.max], iemWireless: [0, G.iemWireless.max],
     days: [1, 14], engineerHours: [S.engineer.minHours, S.engineer.maxHours]
   };
 
@@ -1039,6 +1089,7 @@ const CATALOG = {
     $$('input[type="checkbox"][data-key]').forEach(function (c) { c.checked = !!state[c.getAttribute("data-key")]; });
     $$('input[name="get"]').forEach(function (r) { r.checked = (r.value === "delivery") === state.delivery; });
     $("#eng-sub").hidden = !state.engineer;
+    $("#iem-sub").hidden = !state.iem;
 
     // mixer options
     var ch = q.channels, mi = $("#mix-opts");
@@ -1148,6 +1199,7 @@ const CATALOG = {
       vocalMics: it.vocalMic || 0, dis: it.di || 0, instMics: it.instMic || 0,
       speakers: it.speaker || 0, sub: !!it.sub, monitor: !!it.monitor, lights: !!it.lights,
       mixer: it.mixer === "either" ? "auto" : it.mixer,
+      iem: state.iem, iemWired: state.iemWired, iemWireless: state.iemWireless,
       days: state.days, delivery: state.delivery, engineer: state.engineer, engineerHours: state.engineerHours
     });
     update();
