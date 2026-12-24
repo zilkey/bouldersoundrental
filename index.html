@@ -739,19 +739,20 @@ const CATALOG = {
     },
     iem: {
       name: "In-ear monitor rig",
-      desc: "A complete in-ear rack with its own monitor mixer and all the cabling to tie it into the PA. Everyone gets their own mix. Add a pack for each player.",
-      short: "in-ear monitor rig", plural: "in-ear monitor rigs",
-      icon: "i-iem", price: 150, max: 1
+      desc: "A complete in-ear rack with its own monitor mixer and all the cabling to tie it into the PA. Everyone gets their own mix. Add a pack for each player. Earphones are not included, so everyone brings their own. I have to be there to set it up and run it, so my sound engineer rate is added.",
+      short: "in-ear monitor rig (earphones not included)", plural: "in-ear monitor rigs (earphones not included)",
+      icon: "i-iem", price: 300, max: 1,
+      needsEngineer: true   // Jeff must be on site: the calculator always adds the sound engineer
     },
     iemWired: {
       name: "Wired in-ear pack",
-      desc: "Behringer P2 belt pack. Goes with the in-ear rig. For players who stay in one spot.",
+      desc: "Behringer P2 belt pack. Goes with the in-ear rig. For players who stay in one spot. Earphones not included.",
       short: "wired in-ear pack", plural: "wired in-ear packs",
       icon: "i-iem", price: 5, max: 8
     },
     iemWireless: {
       name: "Wireless in-ear pack",
-      desc: "Wireless belt pack. Goes with the in-ear rig. For singers and players who move around.",
+      desc: "Wireless belt pack. Goes with the in-ear rig. For singers and players who move around. Earphones not included.",
       short: "wireless in-ear pack", plural: "wireless in-ear packs",
       icon: "i-iem", price: 20, max: 4
     },
@@ -875,6 +876,7 @@ const CATALOG = {
 
   function quote(input) {
     var st = normalize(input);
+    if (st.iem && G.iem.needsEngineer) st.engineer = true;   // the in-ear rig only goes out with Jeff
     var ch = st.vocalMics + st.dis + st.instMics;
     var tooMany = ch > MIX.xr18.inputs;
 
@@ -1056,10 +1058,9 @@ const CATALOG = {
     '<article><div class="ic">' + icon("i-truck") + "</div><h3>" + esc(S.delivery.name) + '</h3><div class="pr">' + money(S.delivery.price) + '</div><p>' + esc(S.delivery.desc) + "</p></article>" +
     '<article><div class="ic">' + icon("i-engineer") + "</div><h3>" + esc(S.engineer.name) + '</h3><div class="pr">' + money(S.engineer.rate) + '/hr</div><p>' + esc(S.engineer.desc) + "</p></article>";
   $("#extra-days").textContent = "Renting for more than one day? Each additional day is half price (gear only).";
-  $("#iem-hint").textContent = "Personal mixes for the band. " + money(G.iem.price) + " per day";
+  $("#iem-hint").textContent = "Personal mixes for the band. " + money(G.iem.price) + " per day, plus me there to run it. Earphones not included";
   $("#l-iemw").nextElementSibling.textContent = "Behringer P2, " + money(G.iemWired.price) + " each";
   $("#l-iemwl").nextElementSibling.textContent = money(G.iemWireless.price) + " each";
-  $("#eng-hint").textContent = money(S.engineer.rate) + " per hour, " + S.engineer.minHours + " hour minimum";
 
   /* ---- calculator ---- */
   var state = normalize({});
@@ -1088,7 +1089,11 @@ const CATALOG = {
     $$('input[name="speakers"]').forEach(function (r) { r.checked = Number(r.value) === state.speakers; });
     $$('input[type="checkbox"][data-key]').forEach(function (c) { c.checked = !!state[c.getAttribute("data-key")]; });
     $$('input[name="get"]').forEach(function (r) { r.checked = (r.value === "delivery") === state.delivery; });
-    $("#eng-sub").hidden = !state.engineer;
+    var engLocked = q.state.iem && G.iem.needsEngineer, eng = $('input[data-key="engineer"]');
+    eng.checked = q.state.engineer;
+    eng.disabled = !!engLocked;
+    $("#eng-hint").textContent = (engLocked ? "Required with the in-ear rig. " : "") + money(S.engineer.rate) + " per hour, " + S.engineer.minHours + " hour minimum";
+    $("#eng-sub").hidden = !q.state.engineer;
     $("#iem-sub").hidden = !state.iem;
 
     // mixer options
@@ -1145,7 +1150,7 @@ const CATALOG = {
     if (q.tooMany) L.push("Channels needed: " + q.channels + " (more than one mixer handles)");
     L.push("Days: " + s.days);
     L.push("Get it: " + (s.delivery ? "Delivery + setup in Boulder" : "Pickup in Boulder"));
-    L.push("Sound engineer: " + (s.engineer ? s.engineerHours + " hours" : "no"));
+    L.push("Sound engineer: " + (s.engineer ? s.engineerHours + " hours" + (s.iem && G.iem.needsEngineer ? " (required with the in-ear rig)" : "") : "no"));
     if (q.pkg) L.push("Priced as: " + q.pkg.name + " package" + (q.pkg.extras.length ? " + extras" : "") + " (saves " + money(q.savings) + " per day)");
     L.push("Estimated total: " + money(q.total));
     return L.join("\n");
