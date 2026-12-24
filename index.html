@@ -748,13 +748,13 @@ const CATALOG = {
       name: "Wired in-ear pack",
       desc: "Behringer P2 belt pack. Goes with the in-ear rig. For players who stay in one spot. Earphones not included.",
       short: "wired in-ear pack", plural: "wired in-ear packs",
-      icon: "i-iem", price: 5, max: 8
+      icon: "i-iem", price: 5, max: 3
     },
     iemWireless: {
       name: "Wireless in-ear pack",
       desc: "Wireless belt pack. Goes with the in-ear rig. For singers and players who move around. Earphones not included.",
       short: "wireless in-ear pack", plural: "wireless in-ear packs",
-      icon: "i-iem", price: 20, max: 4
+      icon: "i-iem", price: 20, max: 2
     },
     vocalMic: {
       name: "Vocal mic",
@@ -823,8 +823,8 @@ const CATALOG = {
      speakers: 0 | 1 | 2,
      sub: boolean, monitor: boolean, lights: boolean,
      iem: boolean,          // in-ear monitor rig
-     iemWired: 0-8,         // wired packs (only counted with the rig)
-     iemWireless: 0-4,      // wireless packs (only counted with the rig)
+     iemWired: 0-3,         // wired packs (only counted with the rig)
+     iemWireless: 0-2,      // wireless packs (only counted with the rig)
      mixer: "auto" | "cq12t" | "xr18",   // "auto" picks by channel count
      days: 1-14,
      delivery: boolean,     // false = pickup in Boulder
@@ -1059,8 +1059,8 @@ const CATALOG = {
     '<article><div class="ic">' + icon("i-engineer") + "</div><h3>" + esc(S.engineer.name) + '</h3><div class="pr">' + money(S.engineer.rate) + '/hr</div><p>' + esc(S.engineer.desc) + "</p></article>";
   $("#extra-days").textContent = "Renting for more than one day? Each additional day is half price (gear only).";
   $("#iem-hint").textContent = "Personal mixes for the band. " + money(G.iem.price) + " per day, plus me there to run it. Earphones not included";
-  $("#l-iemw").nextElementSibling.textContent = "Behringer P2, " + money(G.iemWired.price) + " each";
-  $("#l-iemwl").nextElementSibling.textContent = money(G.iemWireless.price) + " each";
+  $("#l-iemw").nextElementSibling.textContent = "Behringer P2, " + money(G.iemWired.price) + " each. Up to " + G.iemWired.max;
+  $("#l-iemwl").nextElementSibling.textContent = money(G.iemWireless.price) + " each. Up to " + G.iemWireless.max;
 
   /* ---- calculator ---- */
   var state = normalize({});
